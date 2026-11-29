@@ -24,7 +24,7 @@ if __name__ == "__main__":
 
     khan_output = Path("outputs") / f"{input_folder.name}_khan.exr"
     sen_output = Path("outputs") / f"{input_folder.name}_sen.exr"
-    """
+    
     run_sen(
         input_folder=input_folder,
         output_path=sen_output,
@@ -34,7 +34,6 @@ if __name__ == "__main__":
         call=args.sen_call,
         profile=args.sen_profile,
     )
-    """
     run_khan(
         input_folder=input_folder,
         output_path=khan_output,
