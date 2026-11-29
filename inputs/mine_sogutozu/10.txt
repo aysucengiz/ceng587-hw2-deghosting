@@ -1,0 +1,3 @@
+ExposureTime: 1/75
+ISO: 50
+FNumber: 1.9
