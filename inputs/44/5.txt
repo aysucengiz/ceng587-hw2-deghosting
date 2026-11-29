@@ -1,3 +1,0 @@
-ExposureTime: 1/64
-ISO: 1250
-FNumber: 3.5

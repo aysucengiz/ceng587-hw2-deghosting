@@ -1,3 +1,0 @@
-ExposureTime: 1/512
-ISO: 100
-FNumber: 8.0

@@ -1,3 +1,0 @@
-ExposureTime: 1/790
-ISO: 1600
-FNumber: 3.5

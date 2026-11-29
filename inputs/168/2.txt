@@ -1,3 +1,0 @@
-ExposureTime: 1/2049
-ISO: 200
-FNumber: 3.5

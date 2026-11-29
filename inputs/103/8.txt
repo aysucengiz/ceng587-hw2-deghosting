@@ -1,3 +1,0 @@
-ExposureTime: 1/32
-ISO: 800
-FNumber: 5.0

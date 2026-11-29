@@ -1,3 +1,0 @@
-ExposureTime: 1/1025
-ISO: 6400
-FNumber: 3.5

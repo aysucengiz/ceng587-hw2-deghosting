@@ -1,3 +1,0 @@
-ExposureTime: 1/2049
-ISO: 100
-FNumber: 12.9
