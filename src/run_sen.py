@@ -57,20 +57,42 @@ def _to_exr(src: Path, dst: Path):
     if src.suffix.lower() == ".exr":
         shutil.copy2(src, dst)
         return dst
-    os.environ["OPENCV_IO_ENABLE_OPENEXR"] = "1"
-    try:
+
+    if src.suffix.lower() == ".hdr":
         import cv2
-    except ImportError:
-        fallback = dst.with_suffix(src.suffix)
-        shutil.copy2(src, fallback)
-        print(f"[warn] opencv-python missing; saved {fallback} instead of EXR")
-        return fallback
-    img = cv2.imread(str(src), cv2.IMREAD_UNCHANGED | cv2.IMREAD_ANYDEPTH)
-    if img is None:
-        raise RuntimeError(f"Could not read MATLAB result {src}")
-    if not cv2.imwrite(str(dst), img.astype("float32")):
-        raise RuntimeError(f"Could not write {dst}")
-    return dst
+        import OpenEXR
+        import Imath
+        import numpy as np
+
+        img = cv2.imread(
+            str(src),
+            cv2.IMREAD_UNCHANGED | cv2.IMREAD_ANYDEPTH
+        )
+
+        if img is None:
+            raise RuntimeError(f"Could not read MATLAB result {src}")
+
+        # Save as 32-bit float EXR
+        h, w = img.shape[:2]
+        header = OpenEXR.Header(w, h)
+        header["channels"] = {
+            "B": Imath.Channel(Imath.PixelType(Imath.PixelType.FLOAT)),
+            "G": Imath.Channel(Imath.PixelType(Imath.PixelType.FLOAT)),
+            "R": Imath.Channel(Imath.PixelType(Imath.PixelType.FLOAT))
+        }
+
+        exr = OpenEXR.OutputFile(str(dst), header)
+
+        try:
+            exr.writePixels({
+                "B": img[:, :, 0].astype(np.float32).tobytes(),
+                "G": img[:, :, 1].astype(np.float32).tobytes(),
+                "R": img[:, :, 2].astype(np.float32).tobytes()
+            })
+        finally:
+            exr.close()
+
+        return dst
 
 
 def run_sen(input_folder, output_path, iterations=None, reference=None,

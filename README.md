@@ -20,7 +20,7 @@ Code from: [Robust Patch-Based HDR Reconstruction of Dynamic Scenes](https://web
 - Requirements: 
     - matlab
     - Image processing toolbox
-    - 
+    - OpenEXR
 ```
 winget install Microsoft.VCRedist.2010.x64
 winget install Microsoft.VCRedist.2012.x64
@@ -34,3 +34,4 @@ winget install Microsoft.VCRedist.2013.x64
 # 
 Found the paper from [The-State-of-the-Art-in-HDR-Deghosting GitHub Page](https://github.com/JimmyChame/The-State-of-the-Art-in-HDR-Deghosting?utm_source=chatgpt.com).
 
+https://colab.research.google.com/drive/1VwJ_pPFH6jCWhAPgXv_XE7cqOceldld9
