@@ -1,4 +1,5 @@
 # CENG 587 HW 2: Deghosting
+Github: [aysucengiz/ceng587-hw2-deghosting](https://github.com/aysucengiz/ceng587-hw2-deghosting)
 
 - [Algorithms](#Algorithms)
     - [Moving object removal](#Moving-object-removal)
@@ -33,9 +34,9 @@ HDR reconstruction of dynamic scenes" is chosen.
 
 **About the algorithm:** As the name suggests, this algorithm is patch-based instead of pixel. It tries to find matching patches in a less expensive way by randomly selecting candidates and checking the neighbours if there is a match.
 
-**About the implementation:** The original MATLAB code is given by the authors. My edits: searches for tiff extension instead of tif, changed the txt expectation
+**About the implementation:** The original MATLAB code is given by the authors. 
 
-**How I run it:** This time the preprocessing is done by the available MATLAB script, but is not used. Most of the steps are already done for most of our inputs. Though I was not sure for the given dataset.
+**How I run it:** My edits: searches for tiff extension instead of tif, changed the txt expectation. This time the preprocessing is done by the available MATLAB script, but is not used. Most of the steps are already done for most of our inputs. Though I was not sure for the given dataset. I used the default configurations with no given iterations and normal profile. I did test with various configurations yet observed no big difference.
 
 ### Deep learning
 ---
@@ -81,7 +82,7 @@ The exposure times are not relative.
 ## Exposure Sequence Acquisition
 
 ### Image Capture
-I took the pictures from the upper floor of Caribou Coffee in Armada. The photo from my phone's own camera app is this:
+I took the pictures from the upper floor of Caribou Coffee in Armada. My phone is Xiaomi Redmi Note 12 pro 4.5G. The photo from my phone's own camera app is this:
 
 ![sogutozu](images/sogutozu.jpeg)
 
