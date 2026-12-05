@@ -1,18 +1,3 @@
-"""Run Sen et al. 2012 (patch-based HDR reconstruction) MATLAB code from Python.
-
-Code: https://web.ece.ucsb.edu/~psen/hdrvideo (non-commercial research use only).
-Download and unzip it into ./sen_code (or pass code_dir).
-
-The MATLAB entry point is NOT known to this wrapper, so you must provide the
-call template once, via the SEN_MATLAB_CALL constant below, the SEN_MATLAB_CALL
-environment variable, or the `call` argument. Placeholders:
-    {input}       absolute path of the exposure folder
-    {output}      absolute path of a temporary .hdr file MATLAB must write
-    {code}        absolute path of the Sen source folder
-    {reference}   reference exposure index (run_sen's `reference` argument)
-    {iterations}  number of iterations (run_sen's `iterations` argument)
-Example:  "main('{input}', '{output}', {reference})"
-"""
 import os
 import shutil
 import subprocess
@@ -41,7 +26,7 @@ def _find_runtime():
     m = shutil.which("matlab")
     if m:
         return m
-    sys.exit("[error] 'matlab' not found on PATH.")
+    sys.exit("[error] 'matlab' not on PATH.")
 
 
 def _snapshot(root):
@@ -109,10 +94,7 @@ def run_sen(input_folder, output_path, iterations=None, reference=None,
     if not code_dir.is_dir():
         raise FileNotFoundError(f"Sen MATLAB code not found at {code_dir}")
     if not call:
-        raise RuntimeError(
-            "No MATLAB call configured. Set SEN_MATLAB_CALL in src/run_sen.py, "
-            "the SEN_MATLAB_CALL env var, or pass --call. Look at the .m files "
-            "in the Sen code to find the entry point.")
+        raise RuntimeError("Set SEN_MATLAB_CALL in src/run_sen.py, ")
 
     values = {"{input}": _mq(input_folder), "{code}": _mq(code_dir),
               "{scenes}": _mq(input_folder.parent), "{scene}": _mq(input_folder.name),

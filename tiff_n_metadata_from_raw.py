@@ -1,13 +1,7 @@
-
 import subprocess
 import argparse
 import logging
 from pathlib import Path
-
-RAW_EXTENSIONS = {
-    ".dng", ".cr2", ".cr3", ".nef",
-    ".arw", ".orf", ".rw2", ".raf"
-}
 
 logging.basicConfig(
     level=logging.INFO,
@@ -22,11 +16,11 @@ def process_images(raw_folder, tiff_folder, metadata_folder,
                    rawtherapee, exiftool):
 
     logger.info("Starting RAW processing...")
-    logger.info(f"RAW folder: {raw_folder}")
-    logger.info(f"TIFF output: {tiff_folder}")
-    logger.info(f"Metadata output: {metadata_folder}")
+    logger.info(f"RAW: {raw_folder}")
+    logger.info(f"TIFF: {tiff_folder}")
+    logger.info(f"Metadata: {metadata_folder}")
 
-    # Check input and executables
+    # Gerekli seyler var mi
     if not raw_folder.is_dir():
         logger.error(f"RAW folder does not exist: {raw_folder}")
         return
@@ -45,7 +39,7 @@ def process_images(raw_folder, tiff_folder, metadata_folder,
 
     images = [
         p for p in raw_folder.iterdir()
-        if p.is_file() and p.suffix.lower() in RAW_EXTENSIONS
+        if p.is_file() and p.suffix.lower() in [".dng"]
     ]
 
     total = len(images)
@@ -138,15 +132,7 @@ def process_images(raw_folder, tiff_folder, metadata_folder,
             logger.info(f"Command: {' '.join(command)}")
 
             conversion = subprocess.run(
-                [
-                    str(rawtherapee),
-                    "-o", str(tiff_folder),
-                    "-t",
-                    "-b16",
-                    "-Y",
-                    "-c",
-                    str(image_path)
-                ],
+                command,
                 capture_output=True,
                 text=True
             )
