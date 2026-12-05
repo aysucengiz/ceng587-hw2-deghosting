@@ -34,7 +34,7 @@ winget install Microsoft.VCRedist.2010.x64
 winget install Microsoft.VCRedist.2012.x64
 winget install Microsoft.VCRedist.2013.x64
 ```
-
+I did make minor changes for this code, changed tif to tiff and changed the metadata expectations. I sadly lost those changes since I uploaded to git after.
 
 
 
