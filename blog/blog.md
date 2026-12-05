@@ -153,7 +153,7 @@ Here are some zoomed in (1) and (2) comparisons to show what I am talking about.
 
 ![mine_khan_vs_sen](images/mine_khan_vs_sen_2.png)
 
-A couple more example scenes (more can be found in the repository under outputs)
+A couple more example scenes
 
 **149:**
 ![alt text](images/149_khan_vs_sen.png)
