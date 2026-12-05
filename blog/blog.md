@@ -138,10 +138,10 @@ For (3) let's ignore the obvious game-like appearance with lighting which makes 
 
 <div style="display: flex; gap: 10px; align-items: stretch;">
   <img src="images/sogutozu_dl_fml_5_0_DL.png"
-       style="width: 100%; height: 300px; object-fit: cover;">
+       style="width: 50%; height: 300px; object-fit: cover;">
 
   <img src="images/kuzu-effect-ankara_318.webp"
-       style="width: 100%; height: 300px; object-fit: cover;">
+       style="width: 50%; height: 300px; object-fit: cover;">
 </div>
 
 The image of (3) is quite clear and there is little to no ghosting artifacts.
