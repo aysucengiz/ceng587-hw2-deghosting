@@ -33,7 +33,7 @@ HDR reconstruction of dynamic scenes" is chosen.
 
 **About the algorithm:** As the name suggests, this algorithm is patch-based instead of pixel. It tries to find matching patches in a less expensive way by randomly selecting candidates and checking the neighbours if there is a match.
 
-**About the implementation:** The original MATLAB code is given by the authors.
+**About the implementation:** The original MATLAB code is given by the authors. My edits: searches for tiff extension instead of tif, changed the txt expectation
 
 **How I run it:** This time the preprocessing is done by the available MATLAB script, but is not used. Most of the steps are already done for most of our inputs. Though I was not sure for the given dataset.
 

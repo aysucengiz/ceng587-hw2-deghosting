@@ -1,37 +1,44 @@
 
-# generating input files
+# Generating input files
 
 run tiff_n_metadata_from_raw.py
 
-Requirements: install and add exiftool and rawtherapee. For exiftool, remove the (-k) from the executable name if it exists
+Requirements: install and add [exiftool](https://exiftool.org/) and [rawtherapee](https://rawtherapee.com/). For [exiftool](https://exiftool.org/), remove the (-k) from the executable name if it exists
 
-# khan
-Code from: Hugin application
+Example usage:
+```powershell
+python3 .\tiff_n_metadata_from_raw.py --raw .\inputs\raw_inputs\mine_sogutozu\ --tiff .\inputs\mine_sogutozu\ --metadata .\inputs\mine_sogutozu\ --exiftool 'C:\HDR\ceng587-hw2-deghosting\exiftool-13.64_64\exiftool.exe' --rawtherapee "C:\Program Files\RawTherapee\5.13\rawtherapee-cli.exe"
+
+```
+# Locally running algorithms
+Example usage:
+```powershell
+ python3 .\main.py inputs/44   
+```
+### Ghost removal in high dynamic range images (Khan et al.)
+* Code from: [Hugin](https://hugin.sourceforge.io/download/) 
+* Application requirements: cv2 and numpy
+```powershell
+pip install opencv-python numpy   
 ```
 
-```
-requirements:
-- cv2 for reversing the gamma correction
-
-combined images linearly so I first reverse gamma encoded the images
-
-# Robust Patch-Based HDR Reconstruction of Dynamic Scenes (Sen et al., 2012)
-Code from: [Robust Patch-Based HDR Reconstruction of Dynamic Scenes](https://web.ece.ucsb.edu/~psen/hdrvideo)
+### Robust Patch-Based HDR Reconstruction of Dynamic Scenes (Sen et al., 2012)
+* Code from: [Robust Patch-Based HDR Reconstruction of Dynamic Scenes](https://web.ece.ucsb.edu/~psen/hdrvideo)
 - Requirements: 
     - matlab
     - Image processing toolbox
     - OpenEXR
 ```
+python -m pip install OpenEXR  
 winget install Microsoft.VCRedist.2010.x64
 winget install Microsoft.VCRedist.2012.x64
 winget install Microsoft.VCRedist.2013.x64
 ```
 
 
-- My edits: searches for tiff extension instead of tif, changed the txt expectation
 
 
-# 
-Found the paper from [The-State-of-the-Art-in-HDR-Deghosting GitHub Page](https://github.com/JimmyChame/The-State-of-the-Art-in-HDR-Deghosting?utm_source=chatgpt.com).
+# Python Notebook (HDR_Transformer_Colab_final.ipnyb)
+### Ghost-free High Dynamic Range Imaging with Context-aware Transformer (Liu et al.)
 
-https://colab.research.google.com/drive/1VwJ_pPFH6jCWhAPgXv_XE7cqOceldld9
+Requirements: Upload the dataset to drive and give that as path to the colab notebook. Open the notebook via Google colab.
