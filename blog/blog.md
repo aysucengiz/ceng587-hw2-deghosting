@@ -144,7 +144,7 @@ For (3) let's ignore the obvious game-like appearance with lighting which makes 
        style="width: 50%; height: 300px; object-fit: cover;">
 </div>
 
-The image of (3) is quite clear and there is little to no ghosting artifacts.
+The image of (3) is quite clear and there is little to no ghosting artifacts. Though it does seem like it kept the noise.
 ![mine_liu_xoom](images/mine_liu_xoom.png)
 
 Here are some zoomed in (1) and (2) comparisons to show what I am talking about.
